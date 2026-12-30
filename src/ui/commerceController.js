@@ -138,17 +138,8 @@ export function initCommerceController({ stage, scroll, thumbnails } = {}) {
   const ckEl = document.getElementById('ck');
   const ckBannerEl = document.querySelector('.ck-banner');
   const ckBackEl = document.getElementById('ckBack');
-  const ckAutofillEl = document.getElementById('ckAutofill');
   const ckGridEl = document.getElementById('ckGrid');
   const ckFormEl = document.getElementById('ckForm');
-  const ckEmailEl = document.getElementById('ckEmail');
-  const ckNameEl = document.getElementById('ckName');
-  const ckAddrEl = document.getElementById('ckAddr');
-  const ckCityEl = document.getElementById('ckCity');
-  const ckZipEl = document.getElementById('ckZip');
-  const ckCardEl = document.getElementById('ckCard');
-  const ckExpEl = document.getElementById('ckExp');
-  const ckCvcEl = document.getElementById('ckCvc');
   const ckItemsEl = document.getElementById('ckItems');
   const ckSubEl = document.getElementById('ckSub');
   const ckDelEl = document.getElementById('ckDel');
@@ -902,35 +893,14 @@ export function initCommerceController({ stage, scroll, thumbnails } = {}) {
   // Checkout actions
   ckBackEl?.addEventListener('click', closeOverlay);
 
-  ckAutofillEl?.addEventListener('click', () => {
-    if (ckEmailEl) ckEmailEl.value = 'alex.rivera@kinetik.demo';
-    if (ckNameEl) ckNameEl.value = 'Alex Rivera';
-    if (ckAddrEl) ckAddrEl.value = '420 Botanical Way, Apt 4B';
-    if (ckCityEl) ckCityEl.value = 'San Francisco';
-    if (ckZipEl) ckZipEl.value = '94107';
-    if (ckCardEl) ckCardEl.value = '4242 •••• •••• 4242';
-    if (ckExpEl) ckExpEl.value = '09 / 29';
-    if (ckCvcEl) ckCvcEl.value = '424';
-  });
-
   ckFormEl?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const fields = [ckEmailEl, ckNameEl, ckAddrEl, ckCityEl, ckZipEl, ckCardEl, ckExpEl, ckCvcEl];
-    for (const input of fields) {
-      if (!input) continue;
-      if (!input.value.trim()) {
-        input.focus();
-        input.reportValidity?.();
-        return;
-      }
-    }
-
     const orderNum = `SH-${100000 + Math.floor(Math.random() * 900000)}`;
     if (ckBannerEl) ckBannerEl.hidden = true;
     if (ckGridEl) ckGridEl.hidden = true;
     if (ckDoneEl) ckDoneEl.hidden = false;
     if (ckDoneMsgEl) {
-      ckDoneMsgEl.textContent = `Order #${orderNum} is queued for ${ckNameEl?.value.trim() || 'you'}. No payment was taken.`;
+      ckDoneMsgEl.textContent = `Sample order #${orderNum} confirmed. No payment or personal data was taken.`;
     }
   });
 
