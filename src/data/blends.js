@@ -74,7 +74,7 @@ export const BLENDS = {
       title: 'FROM THE PLANT.\nNOTHING ADDED.',
       place: 'top',
       theme: 'light',
-      img: '/images/clarity-notes.jpg'
+      img: './images/clarity-notes.jpg'
     },
     notes: [
       {
@@ -99,7 +99,7 @@ export const BLENDS = {
       title: 'QUIET ENERGY\nFOR CLEAR\nMORNINGS',
       place: 'left',
       theme: 'dark',
-      img: '/images/clarity-campaign.jpg'
+      img: './images/clarity-campaign.jpg'
     },
     ch5Facts:
       'Botanical nootropic blend from Japan. Cold-milled, with notes of wild blueberry and amber honey.',
@@ -210,7 +210,7 @@ export const BLENDS = {
       title: 'BOLD BY NATURE.\nNOTHING ADDED.',
       place: 'top',
       theme: 'light',
-      img: '/images/spark-notes.jpg'
+      img: './images/spark-notes.jpg'
     },
     notes: [
       {
@@ -235,7 +235,7 @@ export const BLENDS = {
       title: 'BOLD HYDRATION\nFOR BIG\nDAYS',
       place: 'right',
       theme: 'dark',
-      img: '/images/spark-campaign.jpg'
+      img: './images/spark-campaign.jpg'
     },
     ch5Facts:
       'Electrolyte citrus blend from Sicily. Organic minerals, with notes of blood orange and wild ginger.',
@@ -346,7 +346,7 @@ export const BLENDS = {
       title: 'SOFT BY NATURE.\nNOTHING ADDED.',
       place: 'top',
       theme: 'light',
-      img: '/images/drift-notes.jpg'
+      img: './images/drift-notes.jpg'
     },
     notes: [
       {
@@ -371,7 +371,7 @@ export const BLENDS = {
       title: 'SLOW RITUALS\nFOR LONG\nEVENINGS',
       place: 'top',
       theme: 'dark',
-      img: '/images/drift-campaign.jpg'
+      img: './images/drift-campaign.jpg'
     },
     ch5Facts:
       'Zero-caffeine adaptogen blend from Oaxaca. Ceremonial grade, with notes of vanilla bean and raw cacao.',
@@ -482,7 +482,7 @@ export const BLENDS = {
       title: 'FRESH BY NATURE.\nNOTHING ADDED.',
       place: 'low',
       theme: 'dark',
-      img: '/images/flow-notes.jpg'
+      img: './images/flow-notes.jpg'
     },
     notes: [
       {
@@ -507,7 +507,7 @@ export const BLENDS = {
       title: 'BRIGHT BLENDS\nFOR NEW\nIDEAS',
       place: 'right',
       theme: 'dark',
-      img: '/images/flow-campaign.jpg'
+      img: './images/flow-campaign.jpg'
     },
     ch5Facts:
       'First-harvest botanical blend from Uji. Stone-milled, with notes of Uji matcha and yuzu lime.',
