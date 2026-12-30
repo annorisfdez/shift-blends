@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-mode="clarity">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAEFE9" />
+    <title>SHIFT. Clarity Shift | A concept by Kinetik Lab</title>
+    <meta
+      name="description"
+      content="SHIFT. is a fictional botanical drink brand and e-commerce concept by Kinetik Lab: four functional blends for four daily states in an interactive 3D demo store. Nothing is sold."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DGitryIH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CkL95Evv.css">
+  </head>
+  <body>
+    <!-- Fixed Header -->
+    <header id="hdr">
+      <a id="home" class="logo" href="#">shift.</a>
+      <nav aria-label="Main">
+        <button
+          id="swc"
+          class="swc"
+          type="button"
+          aria-expanded="false"
+          aria-controls="modeList"
+        >
+          <span class="tg sm" aria-hidden="true"><i class="k"></i></span>
+          <span>Switch blend</span>
+          <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" />
+          </svg>
+        </button>
+        <a href="#blends" class="nav-link" data-nav="blends">Our Blends</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+      <div class="icons">
+        <button id="buyPill" class="buy-pill" type="button">
+          <span class="bp-b">Buy</span>
+          <span id="buyPillName" class="bp-n">Clarity Shift</span>
+          <span class="bp-d">·</span>
+          <span id="buyPillPrice">$34</span>
+        </button>
+        <button id="cartBtn" class="icon-btn" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 8.5h15l-1.3 12h-12.4z" />
+            <path d="M8.8 8.5V6.8a3.2 3.2 0 0 1 6.4 0v1.7" />
+          </svg>
+          <span id="badge" class="badge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Switch Blend Floating Dropdown -->
+    <div id="modeList" class="mode-list" role="dialog" aria-label="Choose your state" hidden>
+      <div class="ml-head">CHOOSE YOUR STATE</div>
+      <div id="modeListBody" class="ml-body"></div>
+    </div>
+
+    <!-- Mode Switch Color Flood Transition -->
+    <div id="swCover" class="sw-cover" aria-hidden="true"></div>
+
+    <!-- Sticky 3-Canvas Stage -->
+    <div id="stage" aria-hidden="true">
+      <canvas id="waves"></canvas>
+      <canvas id="c"></canvas>
+      <canvas id="fg"></canvas>
+    </div>
+
+    <!-- Fixed Scroll-Driven Editorial UI Overlay -->
+    <div id="ui">
+      <!-- Chapter 01: Hero -->
+      <section id="hero" class="hero">
+        <div class="msw-wrap">
+          <div id="msw" class="msw" role="radiogroup" aria-label="Choose your state">
+            <div class="msw-track">
+              <span id="mswKnob" class="msw-knob" aria-hidden="true"></span>
+              <div id="mswBtns" class="msw-btns"></div>
+            </div>
+            <div id="mswLabels" class="msw-labels"></div>
+          </div>
+          <span class="msw-cap">CHOOSE YOUR STATE</span>
+        </div>
+
+        <h1 id="heroTitle" class="hero-h1">
+          A sharp mind<br />starts here<span class="dot">.</span>
+        </h1>
+        <p id="heroLede" class="lede2">
+          Botanical nootropic blend from Japan, with notes of wild blueberry and amber honey.
+        </p>
+
+        <div class="hero-act">
+          <button id="heroCta" class="cta" type="button">
+            <span id="heroCtaText">Discover Clarity Shift</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <div class="price-meta">
+            <strong id="heroPrice">$34</strong>
+            <span class="vbar" aria-hidden="true"></span>
+            <span id="heroWeight">300 g</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Scroll Cue -->
+      <button id="scrollBtn" class="scroll-btn" type="button" aria-label="Scroll to next section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      <!-- Right-edge Chapter Rail -->
+      <nav id="rail" class="rail" aria-label="Story chapters">
+        <button type="button" class="rdot active" data-ch="0" aria-label="Overview">
+          <span class="rlabel">Overview</span>
+          <i></i>
+        </button>
+        <button type="button" class="rdot" data-ch="1" aria-label="The product">
+          <span class="rlabel">The product</span>
+          <i></i>
+        </button>
+        <button type="button" class="rdot" data-ch="2" aria-label="Flavour notes">
+          <span class="rlabel">Flavour notes</span>
+          <i></i>
+        </button>
+        <button type="button" class="rdot" data-ch="3" aria-label="Details">
+          <span class="rlabel">Details</span>
+          <i></i>
+        </button>
+        <button type="button" class="rdot" data-ch="4" aria-label="Make it yours">
+          <span class="rlabel">Make it yours</span>
+          <i></i>
+        </button>
+      </nav>
+
+      <!-- Chapter 02: The Product -->
+      <div id="ch2" class="ch ch2">
+        <div class="eyebrow"><span class="num">02</span><span class="dash"></span><span>THE PRODUCT</span></div>
+        <h2 id="ch2Title">One ritual.<br />Pure extracts.<br />Nothing extra<span class="dot">.</span></h2>
+        <p id="ch2Line" class="line">
+          Botanical blend crafted in Kochi, cold-milled for a clean, steady lift.
+        </p>
+      </div>
+      <dl id="specs2" class="specs2"></dl>
+
+      <!-- Editorial Break 1 -->
+      <figure id="brk0" class="brk" data-place="top" data-theme="light">
+        <img id="brk0Img" src="/images/clarity-notes.jpg" alt="Botanical ingredients studio still life" />
+        <figcaption id="brk0Cap">
+          <small id="brk0Small">FLAVOUR NOTES</small>
+          <p id="brk0Title">FROM THE PLANT.<br />NOTHING ADDED.</p>
+        </figcaption>
+      </figure>
+
+      <!-- Chapter 03: Flavour Notes -->
+      <div id="ch3" class="ch ch3">
+        <div class="eyebrow"><span class="num">03</span><span class="dash"></span><span>FLAVOUR NOTES</span></div>
+        <h2 id="ch3Title">
+          <span class="c1">Wild blueberry</span> <span class="c2">&amp; amber honey.</span>
+        </h2>
+        <p id="ch3Line" class="line">
+          Notes that come from real botanicals. Zero synthetic flavours.
+        </p>
+        <div id="ch3Notes" class="notes"></div>
+      </div>
+
+      <!-- Chapter 04: 360 Inspection & Hotspots -->
+      <div id="ch4" class="ch ch4">
+        <div class="eyebrow"><span class="num">04</span><span class="dash"></span><span>EVERY DETAIL MATTERS</span></div>
+        <h2>TURN IT.<br />LOOK CLOSER<span class="dot">.</span></h2>
+        <p class="line">Drag to turn the pouch all the way round. Tap a detail to step in close.</p>
+        <div id="hint" class="hint">
+          <button id="turnL" class="turn-btn" type="button" aria-label="Turn pouch left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <span class="hint-txt">Drag to turn</span>
+          <button id="turnR" class="turn-btn" type="button" aria-label="Turn pouch right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="hotspots" class="hotspots"></div>
+
+      <div id="detail" class="detail" hidden>
+        <div class="detail-body">
+          <small id="detailK">DETAIL</small>
+          <h3 id="detailT">The switch</h3>
+          <p id="detailP"></p>
+        </div>
+        <button id="detailBack" class="detail-back" type="button">Back</button>
+      </div>
+
+      <!-- Editorial Break 2 -->
+      <figure id="brk1" class="brk" data-place="left" data-theme="dark">
+        <img id="brk1Img" src="/images/clarity-campaign.jpg" alt="SHIFT pouch studio campaign" />
+        <figcaption id="brk1Cap">
+          <small id="brk1Small">CLARITY SHIFT</small>
+          <p id="brk1Title">QUIET ENERGY<br />FOR CLEAR<br />MORNINGS<span class="dot">.</span></p>
+        </figcaption>
+      </figure>
+
+      <!-- Chapter 05: Make It Yours Configurator -->
+      <div id="ch5" class="ch5">
+        <div class="eyebrow"><span class="num">05</span><span class="dash"></span><span>MAKE IT YOURS</span></div>
+        <div id="ch5Pick" class="pick"></div>
+        <h2 id="ch5Title">CLARITY SHIFT<span class="dot">.</span></h2>
+        <p id="ch5Facts" class="facts"></p>
+        <div class="pp2">
+          <strong id="ch5Price">$34</strong>
+          <span class="vbar" aria-hidden="true"></span>
+          <span id="ch5Weight">300 g</span>
+        </div>
+        <div id="ch5Format" class="seg2"></div>
+        <div class="row2">
+          <div class="qty">
+            <button id="ch5Minus" type="button" aria-label="Decrease quantity">−</button>
+            <span id="ch5Qty">1</span>
+            <button id="ch5Plus" type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <button id="addsw" class="addsw" type="button">
+            <span class="knob" aria-hidden="true"></span>
+            <span class="addsw-txt">Add to cart <em id="addswPrice">$34</em></span>
+          </button>
+        </div>
+        <p class="fine">Small-batch milled · Resealable airtight pouch</p>
+      </div>
+    </div>
+
+    <!-- Scroll Spacer Driving 3D Chapters -->
+    <div id="space" aria-hidden="true"></div>
+
+    <!-- Editorial Sections Below 3D Track -->
+    <main id="more">
+      <!-- Our Blends 4-Column Catalog -->
+      <section id="blends" class="blends-sec">
+        <div class="m-eyebrow"><span class="dash"></span><span>OUR BLENDS</span></div>
+        <div class="mhead">
+          <h2>FOUR STATES.<br />ONE SWITCH<span class="dot">.</span></h2>
+          <p class="mlede">
+            Each one is crafted for a different kind of day. Pick yours, and switch whenever the day does.
+          </p>
+        </div>
+        <div id="rangeGrid" class="range"></div>
+      </section>
+
+      <!-- Full-Bleed Brand About Section -->
+      <section id="about" class="about-sec">
+        <div class="lab-top">
+          <span>ABOUT</span>
+          <span>SWITCH YOUR STATE</span>
+        </div>
+        <div class="lab-main">
+          <div class="lab-left">
+            <div class="about-wordmark">shift.</div>
+            <div class="tg big" aria-hidden="true"><i class="k"></i></div>
+            <h2>RITUAL IS<br />A SWITCH<span class="dot-ink">.</span></h2>
+          </div>
+          <p class="lab-p">
+            Nobody reaches for a drink for the same reason twice. One glass is for finding deep focus, one is for waking up the body, one is for winding down at night, and one is for sparking fresh ideas. SHIFT. is four botanical blends for four states of mind, with a switch on every pouch to remind you that the choice is yours.
+          </p>
+        </div>
+        <div class="lab-facts">
+          <div>
+            <h3>THE IDEA</h3>
+            <p>A daily blend for the state you want, not only the day you have.</p>
+          </div>
+          <div>
+            <h3>THE SWITCH</h3>
+            <p>Embossed on every pouch. Set to one state at a time.</p>
+          </div>
+          <div>
+            <h3>THE RANGE</h3>
+            <p>Clarity, Spark, Drift and Flow. Change whenever the day does.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Night Footer -->
+      <footer id="foot" class="foot">
+        <div class="ft">
+          <div class="ft-brand">
+            <div class="wordmark">shift.</div>
+            <p class="ft-tag">Switch your state.</p>
+          </div>
+          <div class="ft-col">
+            <h4>BLENDS</h4>
+            <div id="footModes" class="ft-links"></div>
+          </div>
+          <div class="ft-col">
+            <h4>EXPLORE</h4>
+            <div class="ft-links">
+              <a href="#blends">Our Blends</a>
+              <a href="#about">About</a>
+              <button id="footCartBtn" type="button">Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="fb">
+          <p>
+            © 2026 SHIFT. is an e-commerce concept, designed and developed by
+            <a href="#about">Kinetik Lab</a>.
+          </p>
+          <p>SHIFT. is fictional. This is a demo store: no payment is taken.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Shared Overlay Backdrop -->
+    <div id="backdrop" class="backdrop" hidden></div>
+
+    <!-- Product Detail Slide-Over Drawer -->
+    <aside id="product" class="drawer" role="dialog" aria-modal="true" aria-label="Product details" hidden>
+      <div class="dr-head">
+        <span id="drKicker" class="dr-kicker">CLARITY SHIFT</span>
+        <button id="drClose" class="close-btn" type="button" aria-label="Close product drawer">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+        </button>
+      </div>
+      <div class="dr-body">
+        <div id="drPick" class="pick"></div>
+        <h2 id="drTitle" class="dr-title">CLARITY SHIFT</h2>
+        <p id="drTag" class="dr-tag">Less fog. More clarity.</p>
+        <div class="dr-price">
+          <strong id="drPrice">$34</strong>
+          <span id="drWeight">300 g</span>
+        </div>
+        <p id="drDesc" class="dr-desc"></p>
+        <dl id="drSpecs" class="dr-specs"></dl>
+
+        <div class="dr-label">Choose your format</div>
+        <div id="drFormat" class="seg2"></div>
+
+        <div class="row2 dr-row">
+          <div class="qty">
+            <button id="drMinus" type="button" aria-label="Decrease quantity">−</button>
+            <span id="drQty">1</span>
+            <button id="drPlus" type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <button id="drAdd" class="btn-dark" type="button">
+            Add to cart · <span id="drAddPrice">$34</span>
+          </button>
+        </div>
+
+        <details class="brew" open>
+          <summary>How to mix</summary>
+          <p id="drBrew"></p>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Cart Slide-Over Drawer -->
+    <aside id="cart" class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
+      <div class="dr-head">
+        <span class="dr-kicker">YOUR CART</span>
+        <button id="cartClose" class="close-btn" type="button" aria-label="Close cart">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 3l10 10M13 3L3 13" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-scroll">
+        <div id="cartItems" class="cart-items"></div>
+        <div id="cartEmpty" class="cart-empty" hidden>
+          <p class="ce-t">Your cart is empty.</p>
+          <p class="ce-p">Pick a botanical state to start your daily ritual.</p>
+          <button id="cartBrowse" class="btn-dark" type="button">Explore our blends</button>
+        </div>
+      </div>
+      <div id="cartFoot" class="cart-foot">
+        <p id="cartShipHint" class="ship-hint"></p>
+        <div class="cf-row"><span>Subtotal</span><strong id="cartSub">$0</strong></div>
+        <div class="cf-row"><span>Delivery</span><strong id="cartDel">$6</strong></div>
+        <div class="cf-row total"><span>Total</span><strong id="cartTot">$0</strong></div>
+        <button id="checkoutBtn" class="btn-dark full" type="button">Checkout</button>
+        <p class="cart-disc">Concept store. This is a demo: no payment is taken.</p>
+      </div>
+    </aside>
+
+    <!-- Bottom Pill Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span id="toastText"></span>
+      <button id="toastBtn" type="button">View cart</button>
+    </div>
+
+    <!-- Full-Screen Demo Checkout -->
+    <div id="ck" class="ck" role="dialog" aria-modal="true" aria-label="Demo checkout" hidden>
+      <div class="ck-top">
+        <span class="logo">shift.</span>
+        <button id="ckBack" class="ck-back" type="button">← Back to store</button>
+      </div>
+      <div class="ck-banner">
+        <span>Demo checkout — no real payment or personal data is processed.</span>
+        <button id="ckAutofill" type="button">Fill demo details</button>
+      </div>
+      <div id="ckGrid" class="ck-grid">
+        <form id="ckForm" class="ck-form" novalidate>
+          <div class="ck-step">
+            <h3><span>01</span> Contact</h3>
+            <div class="ck-fields">
+              <label>Email address<input id="ckEmail" type="email" placeholder="alex@example.com" required /></label>
+              <label>Full name<input id="ckName" type="text" placeholder="Alex Rivera" required /></label>
+            </div>
+          </div>
+          <div class="ck-step">
+            <h3><span>02</span> Delivery</h3>
+            <div class="ck-fields two">
+              <label class="span2">Street address<input id="ckAddr" type="text" placeholder="420 Botanical Way, Apt 4B" required /></label>
+              <label>City<input id="ckCity" type="text" placeholder="San Francisco" required /></label>
+              <label>Postal code<input id="ckZip" type="text" placeholder="94107" required /></label>
+            </div>
+          </div>
+          <div class="ck-step">
+            <h3><span>03</span> Demo payment</h3>
+            <div class="ck-fields two">
+              <label class="span2">Demo card number<input id="ckCard" type="text" placeholder="4242 •••• •••• 4242" required /></label>
+              <label>Expiry<input id="ckExp" type="text" placeholder="09 / 29" required /></label>
+              <label>CVC<input id="ckCvc" type="text" placeholder="424" required /></label>
+            </div>
+          </div>
+          <button id="ckSubmit" class="btn-dark full" type="submit">Place demo order</button>
+        </form>
+        <div class="ck-sum">
+          <h4>ORDER SUMMARY</h4>
+          <div id="ckItems" class="ck-items"></div>
+          <div class="cf-row"><span>Subtotal</span><strong id="ckSub">$0</strong></div>
+          <div class="cf-row"><span>Delivery</span><strong id="ckDel">$0</strong></div>
+          <div class="cf-row total"><span>Total</span><strong id="ckTot">$0</strong></div>
+        </div>
+      </div>
+      <div id="ckDone" class="ck-done" hidden>
+        <div class="tg big" aria-hidden="true"><i class="k"></i></div>
+        <h2>ORDER CONFIRMED<span class="dot">.</span></h2>
+        <p id="ckDoneMsg">Your demo SHIFT. ritual is queued. No payment was taken.</p>
+        <button id="ckReset" class="btn-dark" type="button">Return to SHIFT.</button>
+      </div>
+    </div>
+
+  </body>
+</html>

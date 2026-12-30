@@ -1,0 +1,144 @@
+/* ==========================================================================
+   SHIFT. Design System — Tokens & Base Resets
+   Default theme: Clarity
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Ink */
+  --bg: #FAEFE9;
+  --ink: #141214;
+  --soft: #3d393b;
+  --cream: #F4EFE5;
+  --paper: #FBF8F3;
+  --panel: #FBF8F3;
+  --night: #17161c;
+  --print: #F5F1E8;
+  --line: rgba(20, 18, 20, 0.12);
+
+  /* Brand & Active Mode Accents (Clarity Default) */
+  --brand: #1E4BE6;
+  --brand-text: #1E4BE6;
+  --brand-solid: #1E4BE6;
+  --on-brand: #F5F1E8;
+  --wash: #1A3FD0;
+  --sw1: #3b66ff;
+  --sw2: #2049d8;
+
+  /* Stage Gradients & Botanical Notes */
+  --st0: #FDF6F1;
+  --st1: #FAEFE9;
+  --st2: #F3E6DF;
+  --sp0: #FFFFFF;
+  --sp1: #F8EFE9;
+  --sp2: #EFE1D7;
+  --warm0: #FBEBDB;
+  --warm1: #F3DCC6;
+  --warm2: #E9C9AD;
+  --note1: #3A1E10;
+  --note2: #B5631A;
+
+  /* Typography & Layout Rhythm */
+  --font: "Inter Tight", Inter, system-ui, sans-serif;
+  --pad: clamp(20px, 5.6vw, 94px);
+}
+
+/* Base Resets */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 500 16px/1.5 var(--font);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Typography & Micro Helpers */
+.dot {
+  color: var(--brand);
+}
+
+.dot-ink {
+  color: var(--night);
+}
+
+.vbar {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  background: rgba(20, 18, 20, 0.2);
+  vertical-align: middle;
+}
+
+/* Signature Switch Graphic (.tg) */
+.tg {
+  position: relative;
+  display: inline-block;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+
+.tg .k {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+}
+
+.tg.sm {
+  width: 32px;
+  height: 18px;
+  background: var(--brand);
+  transition: background-color 0.3s;
+}
+
+.tg.sm .k {
+  top: 2.5px;
+  right: 2.5px;
+  width: 13px;
+  height: 13px;
+  background: #fff;
+}
+
+.tg.big {
+  width: 138px;
+  height: 74px;
+  background: #17161c;
+}
+
+.tg.big .k {
+  top: 9px;
+  right: 9px;
+  width: 56px;
+  height: 56px;
+  background: #F5F1E8;
+}
