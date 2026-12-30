@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://annoris.github.io/shift-blends/">
-    <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Live%20Demo-%E2%86%92%20annoris.github.io%2Fshift-blends-10B981?style=for-the-badge&labelColor=0B0F0E" alt="Launch SHIFT. Clarity Shift" />
+  <a href="https://annorisfdez.github.io/shift-blends/">
+    <img src="https://img.shields.io/badge/%F0%9F%9A%80%20Live%20Demo-%E2%86%92%20annorisfdez.github.io%2Fshift-blends-10B981?style=for-the-badge&labelColor=0B0F0E" alt="Launch SHIFT. Clarity Shift" />
   </a>
 </p>
 
@@ -23,7 +23,7 @@
 ## Live Motion Preview
 
 <p align="center">
-  <a href="https://annoris.github.io/shift-blends/">
+  <a href="https://annorisfdez.github.io/shift-blends/">
     <img src="shift-blends-demo.gif" alt="SHIFT. Clarity Shift animated walkthrough preview" width="100%" />
   </a>
 </p>
@@ -70,7 +70,7 @@
 ## Run Locally
 
 ```bash
-git clone https://github.com/annoris/shift-blends.git
+git clone https://github.com/annorisfdez/shift-blends.git
 cd shift-blends
 bun run dev
 ```
@@ -78,5 +78,5 @@ bun run dev
 ---
 
 <p align="center">
-  <strong>SHIFT. Clarity Shift</strong> · <a href="https://github.com/annoris/shift-blends">GitHub Repository</a> · <a href="https://annoris.github.io/shift-blends/">Live Demo</a>
+  <strong>SHIFT. Clarity Shift</strong> · <a href="https://github.com/annorisfdez/shift-blends">GitHub Repository</a> · <a href="https://annorisfdez.github.io/shift-blends/">Live Demo</a>
 </p>
